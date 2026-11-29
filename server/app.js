@@ -17,6 +17,7 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 import {handleRazorpayWebhook} from "./controllers/razorpayWebHookController.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // CORS
 app.use(
@@ -49,11 +50,13 @@ app.use(
     secret: process.env.OAUTH_SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    proxy: true,
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 10 * 60 * 1000,
+      maxAge: 24 * 60 * 60 * 1000,
+      path: "/",
     },
   })
 );
