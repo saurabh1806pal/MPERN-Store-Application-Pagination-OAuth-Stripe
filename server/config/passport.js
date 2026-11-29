@@ -13,6 +13,10 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
+        console.log("[Google OAuth] Profile received");
+console.log("[Google OAuth] Google ID:", profile.id);
+console.log("[Google OAuth] Email:", profile.emails?.[0]?.value);
+console.log("[Google OAuth] Email verified:", profile._json?.email_verified);
         const googleId = profile.id;
         const email = profile.emails?.[0]?.value?.toLowerCase();
         const name = profile.displayName?.trim() || "Google User";
@@ -30,7 +34,8 @@ passport.use(
         });
 
         if (user) {
-          return done(null, user);
+          return done(null, user); 
+          console.log("[Google OAuth] User authenticated successfully");
         }
 
         // Do not silently link Google to an existing password account.
@@ -57,6 +62,7 @@ passport.use(
 
         return done(null, user);
       } catch (error) {
+        console.error("[Google OAuth] Strategy error:", error);
         return done(error);
       }
     }
