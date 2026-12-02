@@ -31,3 +31,5 @@ async function startServer(){
 // This is an important backend pattern: initialize dependencies before accepting requests. If either database fails to connect, the server won't start in a misleading partially initialized state.
 
 startServer();
+
+// Docker caching experiment

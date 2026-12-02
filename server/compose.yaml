@@ -1,0 +1,10 @@
+
+services:
+  backend:
+    build: .
+    container_name: mpern-backend-compose
+    ports:
+      - "5052:5050"
+    env_file:
+      - .env
+    restart: unless-stopped
