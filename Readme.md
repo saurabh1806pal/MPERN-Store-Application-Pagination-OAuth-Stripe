@@ -3,7 +3,9 @@
 > A step-by-step, production-minded learning project built with **MongoDB, PostgreSQL, Express.js, React.js, and Node.js**.
 
 **Goal:** Build a product store that supports authentication, email verification, Google sign-in, searchable and sortable product listings, pagination, and Stripe checkout.
-
+Project is Live at https://mpern-store-application-pagination-o-auth-stripe-crfhj3zap.vercel.app/ 
+You can reference to other Docs for reference..
+A Complete guide and Core level File understanding is available at Project-Brief.md
 ---
 
 ## 🧭 Project at a Glance
